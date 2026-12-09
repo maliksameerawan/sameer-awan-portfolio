@@ -2240,6 +2240,45 @@
     letter-spacing:.18em; text-transform:uppercase; color:#8a6a20;
   }
   .ac-seg b{font-size:14px; font-size:2.65cqw; font-weight:800; color:#241a04; line-height:1.25}
+
+  /* ================= v55 — ability button aligned + flip pad levelled =====
+     1) "My ability card" button: stays overlaid on the portrait's
+        lower-left, but raised so its centre sits on the exact same
+        horizontal line as the hero's "See my work" button (a small
+        script at the end of the body sets the precise top on
+        desktop; bottom:58px is the no-script fallback, up from
+        24px). A little smaller than v54 (160x60 -> 144x52, text
+        1rem -> .92rem) and slightly transparent — the black fill
+        and hover fill run at 85% opacity, the pale outline a touch
+        softer to match. Black pill shape, white text and the
+        ability-card dialog on click are unchanged.
+     2) Flip pad levelled: the last -0.5deg tilt is gone (rotate 0),
+        so the left and right top corners sit at exactly the same
+        height — the small gap that showed at the pad's top-left is
+        closed. The turning sheet's rotateZ stops go to 0 as well,
+        so the sheet also turns level and settles flat; its
+        rotateX turn, scaleY foreshortening, .7s duration and the
+        flip timing are exactly as before, as are the pad's size
+        (zoom .54) and the role text. The black backing board is
+        centred horizontally (no sideways shift), so both sides of
+        the pad read the same, and the 12 rings keep equal left /
+        right insets on one shared top line. */
+  .btn-ability{
+    width:144px; height:52px; min-height:52px; padding:0 14px; font-size:.92rem;
+    background:rgba(20,16,12,.85); border-color:rgba(246,241,231,.72);
+  }
+  .btn-ability:hover{background:rgba(43,33,21,.85)}
+  .portrait-ability{left:16px; right:auto; bottom:58px}
+  .cal{transform:rotate(0deg)}
+  .cal::after{transform:translate(0px,36px)}
+  .cal-rings{align-items:flex-start}
+  @keyframes sheetFlip{
+    0%{transform:rotateX(0deg) rotateZ(0deg) scaleY(1)}
+    25%{transform:rotateX(-47deg) rotateZ(0deg) scaleY(.982)}
+    50%{transform:rotateX(-94deg) rotateZ(0deg) scaleY(.94)}
+    75%{transform:rotateX(-139deg) rotateZ(0deg) scaleY(.982)}
+    100%{transform:rotateX(-180deg) rotateZ(0deg) scaleY(1)}
+  }
 </style>
 <noscript><style>
   .reveal{opacity:1 !important; transform:none !important}
@@ -4173,6 +4212,39 @@
   }
   requestAnimationFrame(frame);
   setTimeout(finish, DUR + 1800);
+})();
+</script>
+<script>
+/* ---- "My ability card" button: on the side-by-side desktop hero,
+   raise the portrait overlay button until its centre sits exactly on
+   the "See my work" button's centre line. On stacked widths (and if
+   the aligned spot would fall outside the portrait) the CSS
+   lower-left position stays. ---- */
+(function(){
+  var btn = document.getElementById("abilityOpen");
+  var box = document.getElementById("portraitBox");
+  if (!btn || !box) return;
+  var see = document.querySelector(".hero .hero-cta .btn-outline");
+  if (!see) return;
+  function align(){
+    if (window.innerWidth <= 900){ btn.style.top = ""; btn.style.bottom = ""; return; }
+    var br = box.getBoundingClientRect();
+    var sr = see.getBoundingClientRect();
+    if (!br.height || !sr.height) return;
+    var top = (sr.top + sr.height / 2) - br.top - btn.offsetHeight / 2;
+    if (top < 4 || top > br.height - btn.offsetHeight - 4){
+      btn.style.top = ""; btn.style.bottom = ""; return;
+    }
+    btn.style.bottom = "auto";
+    btn.style.top = top.toFixed(1) + "px";
+  }
+  align();
+  window.addEventListener("resize", align);
+  window.addEventListener("load", align);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+  setTimeout(align, 300);
+  setTimeout(align, 1200);
+  setTimeout(align, 2600);
 })();
 </script>
 </body>
