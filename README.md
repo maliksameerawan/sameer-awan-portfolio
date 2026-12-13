@@ -12,7 +12,7 @@ and Dispatch Sales Professional.
   Skills & Projects — each opens a full-screen room.
 - My Journey: a year-by-year timeline (BS Cyber Security, sales roles,
   FSc, Matric).
-- Projects: Subdomain Finder, CyberShield, Rehab Easy, RoadxSolutions
+- Projects: Subdomain Finder, Rehab Easy, RoadxSolutions
   Website, EstimatingLab, RoadxSolution MC Search, International Cargo
   Connections.
 - Ability card with a free three.js holo effect, and a contact footer.
